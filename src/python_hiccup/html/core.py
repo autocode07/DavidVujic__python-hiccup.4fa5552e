@@ -16,11 +16,9 @@ def _is_allowed_raw(content: str) -> bool:
     return str.startswith(content, "<!--") and str.endswith(content, "-->")
 
 
-def _allow_raw_content(content: str, element: str) -> bool:
-    if _element_allows_raw_content(element):
-        return True
-
-    return _is_allowed_raw(content)
+def _allow_raw_content(content: str, element: str) ->bool:
+    """TODO: Implement this function"""
+    return _element_allows_raw_content(element) or _is_allowed_raw(content)
 
 
 def _escape(content: str, element: str) -> str:
