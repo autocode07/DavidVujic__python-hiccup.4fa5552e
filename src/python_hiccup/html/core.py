@@ -69,7 +69,7 @@ def _to_html(tag: Mapping, parent: str = "") -> list:
 
     attributes = reduce(_to_attributes, tag.get("attributes", []), "")
     bool_attributes = reduce(_to_bool_attributes, tag.get("boolean_attributes", []), "")
-    element_attributes = attributes + bool_attributes
+    element_attributes = bool_attributes + attributes
 
     matrix = [_to_html(c, element) for c in child]
     flattened: list = reduce(operator.iadd, matrix, [])
