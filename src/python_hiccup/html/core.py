@@ -79,9 +79,6 @@ def _to_html(tag: Mapping, parent: str = "") -> list:
     if flattened:
         return [f"<{begin}>", *flattened, f"</{element}>"]
 
-    if _closing_tag(element):
-        return [f"<{begin}>", f"</{element}>"]
-
     extra = _suffix(begin)
 
     return [f"<{begin}{extra}>"]
